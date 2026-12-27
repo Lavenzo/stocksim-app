@@ -4,6 +4,10 @@ All notable changes to StockSim will be documented in this file.
 
 ## [0.1.0] - 2026-12-27
 
+### Fixed
+
+- **STOCKSIM-001:** Added local `assets/favicon.svg` and relative `<link rel="icon">` in `index.html` to prevent `/favicon.ico` 404 errors on GitHub Pages subpath hosting.
+
 ### Added
 
 - Semantic landing page (`index.html`) with StockSim title, subtitle, educational disclaimer (`#disclaimer`), and version footer (`#app-version`).

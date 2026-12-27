@@ -16,6 +16,8 @@ StockSim is a fictional paper-trading simulator built for learning HTML, CSS, Ja
 ```text
 stocksim-app/
 ├── index.html
+├── assets/
+│   └── favicon.svg
 ├── css/
 │   └── styles.css
 ├── js/
