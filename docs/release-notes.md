@@ -15,12 +15,12 @@ Initial landing page release for the StockSim paper-trading simulator, hosted on
 
 ### Defect Fixes
 
-- STOCKSIM-001: Added a local SVG favicon to resolve the missing favicon HTTP 404 error on GitHub Pages.
+- **STOCKSIM-001 (Closed):** Added local `assets/favicon.svg` and relative `<link rel="icon">` in `index.html` to resolve the missing `/favicon.ico` HTTP 404 error on GitHub Pages. Verified via live regression testing on commit `0eb2bfb` (`HTTP 200`, SVG icon rendered, zero console errors).
 
 ### Verification Status
 
-- Local desktop and mobile verification: PASS.
-- Initial GitHub Pages deployment: Successful.
-- Initial deployment verification identified STOCKSIM-001.
-- Favicon fix implemented; deployment regression verification pending.
-- Independent Playwright QA (Q1): Pending.
+- Local desktop and mobile verification (`393 × 852`): PASS.
+- Local favicon regression verification: PASS (`HTTP 200`, zero console errors).
+- Live GitHub Pages deployment (`https://lavenzo.github.io/stocksim-app/`): PASS (`pages-build-deployment #2` on commit `0eb2bfb`).
+- Live deployment regression testing: PASS (`10/10` checks passed, `100%`, `assets/favicon.svg` HTTP `200`, zero console errors).
+- Independent Playwright QA (`Q1`): Pending.
