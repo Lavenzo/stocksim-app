@@ -1,0 +1,19 @@
+# Local tutor and internal handover documents
+01_StockSim_Development.md
+CHATGPT_README.md
+
+# Secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Editor and OS junk
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and local dependencies (if any added later)
+*.log
+node_modules/
