@@ -22,10 +22,31 @@
           fictional simulated values, not market quotes.
         </p>
       </section>
+      <section id="watchlist-section" aria-labelledby="watchlist-heading">
+        <div class="watchlist-header">
+          <h2 id="watchlist-heading">Watchlist</h2>
+          <button id="refresh-prices-btn" type="button">Refresh Prices</button>
+        </div>
+
+        <div class="watchlist-table-wrapper">
+          <table class="watchlist-table">
+            <thead>
+              <tr>
+                <th scope="col">Symbol</th>
+                <th scope="col">Company</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">Change ($)</th>
+                <th scope="col">Change (%)</th>
+              </tr>
+            </thead>
+            <tbody id="watchlist-body"></tbody>
+          </table>
+        </div>
+      </section>
     </main>
 
     <footer>
-      <p>Version <span id="app-version">0.1.0</span></p>
+      <p>Version <span id="app-version">0.2.0</span></p>
     </footer>
     <script src="js/app.js"></script>
   </body>
