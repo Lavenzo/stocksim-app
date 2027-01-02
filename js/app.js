@@ -1,4 +1,10 @@
-const APP_VERSION = "0.2.0";
+import {
+  createInitialAccountState,
+  calculateTradeValue,
+  executeTrade,
+} from "./trading.mjs";
+
+const APP_VERSION = "0.3.0";
 const MIN_PRICE_CENTS = 100;
 const MIN_BASIS_POINTS = -300;
 const MAX_BASIS_POINTS = 300;
@@ -15,8 +21,25 @@ const DETERMINISTIC_STEPS = [
   { AAPL: 0, NVDA: 300, MSFT: -200 },
 ];
 
+const ERROR_MESSAGES = {
+  INVALID_SYMBOL: "Please select a valid stock symbol.",
+  INVALID_SIDE: "Please select BUY or SELL.",
+  INVALID_QUANTITY: "Quantity must be a positive whole number.",
+  INVALID_PRICE: "Current stock price is unavailable.",
+  INVALID_TOTAL: "Order total exceeds supported limits.",
+  INSUFFICIENT_CASH: "Insufficient cash balance for this BUY order.",
+  INSUFFICIENT_HOLDINGS: "Insufficient shares held for this SELL order.",
+  ACCOUNT_OVERFLOW: "Account balance or holdings limit exceeded.",
+};
+
+const USD_FORMATTER = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+});
+
 let watchlistState = createInitialWatchlistState();
 let deterministicStepIndex = 0;
+let accountState = createInitialAccountState();
 
 function createInitialWatchlistState() {
   return INITIAL_STOCKS.map((stock) => ({
@@ -60,15 +83,15 @@ function calculatePriceChange(currentCents, previousCents) {
 }
 
 function formatUsdCents(cents) {
-  return `$${(cents / 100).toFixed(2)}`;
+  return USD_FORMATTER.format(cents / 100);
 }
 
 function formatChangeCents(changeCents) {
   if (changeCents > 0) {
-    return `+$${(changeCents / 100).toFixed(2)}`;
+    return `+${formatUsdCents(changeCents)}`;
   }
   if (changeCents < 0) {
-    return `-$${(Math.abs(changeCents) / 100).toFixed(2)}`;
+    return `-${formatUsdCents(Math.abs(changeCents))}`;
   }
   return "$0.00";
 }
@@ -141,6 +164,106 @@ function renderWatchlist() {
   });
 }
 
+function getStockPriceCents(symbol) {
+  const stock = watchlistState.find((item) => item.symbol === symbol);
+  return stock ? stock.priceCents : NaN;
+}
+
+function renderAccountSummary() {
+  const cashElement = document.getElementById("cash-balance");
+  if (cashElement) {
+    cashElement.textContent = formatUsdCents(accountState.cashCents);
+  }
+
+  Object.entries(accountState.holdings).forEach(([symbol, shares]) => {
+    const holdingElement = document.getElementById(`holding-${symbol}`);
+    if (holdingElement) {
+      holdingElement.textContent = String(shares);
+    }
+  });
+}
+
+function renderOrderPreview() {
+  const symbolSelect = document.getElementById("trade-symbol");
+  const quantityInput = document.getElementById("trade-quantity");
+  const currentPriceEl = document.getElementById("trade-current-price");
+  const estimatedTotalEl = document.getElementById("trade-estimated-total");
+
+  if (!symbolSelect || !quantityInput || !currentPriceEl || !estimatedTotalEl) {
+    return;
+  }
+
+  const priceCents = getStockPriceCents(symbolSelect.value);
+  currentPriceEl.textContent = Number.isSafeInteger(priceCents)
+    ? formatUsdCents(priceCents)
+    : "—";
+
+  const quantity = quantityInput.valueAsNumber;
+  if (
+    Number.isSafeInteger(priceCents) &&
+    Number.isSafeInteger(quantity) &&
+    quantity > 0
+  ) {
+    const totalCents = calculateTradeValue(priceCents, quantity);
+    estimatedTotalEl.textContent = Number.isSafeInteger(totalCents)
+      ? formatUsdCents(totalCents)
+      : "—";
+  } else {
+    estimatedTotalEl.textContent = "—";
+  }
+}
+
+function renderTradeFeedback(type, message) {
+  const feedbackEl = document.getElementById("trade-feedback");
+  if (!feedbackEl) {
+    return;
+  }
+
+  feedbackEl.className = `trade-feedback ${
+    type === "success" ? "feedback-success" : "feedback-error"
+  }`;
+  feedbackEl.textContent = message;
+}
+
+function handleTradeSubmit(event) {
+  event.preventDefault();
+
+  const symbolSelect = document.getElementById("trade-symbol");
+  const quantityInput = document.getElementById("trade-quantity");
+  const selectedSide = document.querySelector(
+    'input[name="trade-side"]:checked',
+  );
+
+  const symbol = symbolSelect ? symbolSelect.value : "";
+  const side = selectedSide ? selectedSide.value : "";
+  const quantity = quantityInput ? quantityInput.valueAsNumber : NaN;
+  const priceCents = getStockPriceCents(symbol);
+
+  const result = executeTrade(accountState, {
+    symbol,
+    side,
+    quantity,
+    priceCents,
+  });
+
+  if (!result.success) {
+    const message = ERROR_MESSAGES[result.error] || "Unable to execute order.";
+    renderTradeFeedback("error", message);
+    return;
+  }
+
+  accountState = result.account;
+  renderAccountSummary();
+  renderOrderPreview();
+
+  const totalText = formatUsdCents(calculateTradeValue(priceCents, quantity));
+  const actionLabel = side === "BUY" ? "Bought" : "Sold";
+  renderTradeFeedback(
+    "success",
+    `${actionLabel} ${quantity} ${symbol} at ${formatUsdCents(priceCents)} (${totalText}).`,
+  );
+}
+
 function refreshWatchlistPrices() {
   const deterministic = isDeterministicMode();
   const activeStep = deterministic
@@ -168,6 +291,7 @@ function refreshWatchlistPrices() {
   }
 
   renderWatchlist();
+  renderOrderPreview();
 }
 
 function initVersion() {
@@ -191,12 +315,28 @@ function initApp() {
   }
 
   renderWatchlist();
+  renderAccountSummary();
+  renderOrderPreview();
 
   const refreshButton = document.getElementById("refresh-prices-btn");
   if (refreshButton) {
     refreshButton.addEventListener("click", refreshWatchlistPrices);
   } else {
     console.error("Element with id 'refresh-prices-btn' was not found.");
+  }
+
+  const symbolSelect = document.getElementById("trade-symbol");
+  const quantityInput = document.getElementById("trade-quantity");
+  const tradeForm = document.getElementById("trade-form");
+
+  if (symbolSelect) {
+    symbolSelect.addEventListener("change", renderOrderPreview);
+  }
+  if (quantityInput) {
+    quantityInput.addEventListener("input", renderOrderPreview);
+  }
+  if (tradeForm) {
+    tradeForm.addEventListener("submit", handleTradeSubmit);
   }
 }
 

@@ -157,6 +157,193 @@ main {
   color: #5f6368;
 }
 
+#trading-section {
+  margin-top: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid #dce3ec;
+  border-radius: 6px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.trading-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+#trading-heading {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.cash-summary {
+  background-color: #edf2f8;
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.holdings-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.holding-item {
+  border: 1px solid #e6ebf1;
+  border-radius: 6px;
+  padding: 0.65rem 0.85rem;
+  background-color: #f9fbfd;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.holding-label {
+  font-weight: 600;
+}
+
+.holding-unit {
+  font-size: 0.85rem;
+  color: #4a5568;
+}
+
+#trade-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.trade-side-fieldset {
+  border: 1px solid #dce3ec;
+  border-radius: 6px;
+  padding: 0.65rem 0.85rem;
+  margin: 0;
+}
+
+.trade-side-fieldset legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0 0.35rem;
+}
+
+.trade-side-options {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.side-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.trade-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-field select,
+.form-field input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  border: 1px solid #b8c4d4;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.trade-preview {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: #f3f5f8;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.preview-item {
+  display: flex;
+  gap: 0.4rem;
+  align-items: baseline;
+}
+
+#execute-trade-btn {
+  background-color: #3b6bbd;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+#execute-trade-btn:hover {
+  background-color: #2b5296;
+}
+
+#execute-trade-btn:focus-visible,
+.form-field select:focus-visible,
+.form-field input:focus-visible {
+  outline: 2px solid #2b5296;
+  outline-offset: 2px;
+}
+
+.trade-feedback {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.trade-feedback:empty {
+  padding: 0;
+  border: none;
+}
+
+.trade-feedback.feedback-success {
+  background-color: #e6f4ea;
+  color: #137333;
+  border: 1px solid #a8dab5;
+}
+
+.trade-feedback.feedback-error {
+  background-color: #fce8e6;
+  color: #c5221f;
+  border: 1px solid #f6aea9;
+}
+
 footer {
   background-color: #ffffff;
   color: #000000;
@@ -237,5 +424,18 @@ footer p {
     color: #4a5568;
     text-align: left;
     margin-right: 1rem;
+  }
+
+  #trading-section {
+    padding: 1.25rem;
+  }
+
+  .holdings-summary,
+  .trade-fields-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #execute-trade-btn {
+    width: 100%;
   }
 }

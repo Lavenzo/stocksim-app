@@ -43,11 +43,131 @@
           </table>
         </div>
       </section>
+      <section id="trading-section" aria-labelledby="trading-heading">
+        <div class="trading-header">
+          <h2 id="trading-heading">Paper Trading</h2>
+          <div class="cash-summary">
+            <span>Available Cash:</span>
+            <strong id="cash-balance" data-testid="cash-balance"
+              >$10,000.00</strong
+            >
+          </div>
+        </div>
+
+        <div class="holdings-summary" aria-label="Current Holdings">
+          <div class="holding-item" data-holding-symbol="AAPL">
+            <span class="holding-label">AAPL</span>
+            <strong id="holding-AAPL" data-testid="holding-AAPL">0</strong>
+            <span class="holding-unit">shares</span>
+          </div>
+          <div class="holding-item" data-holding-symbol="NVDA">
+            <span class="holding-label">NVDA</span>
+            <strong id="holding-NVDA" data-testid="holding-NVDA">0</strong>
+            <span class="holding-unit">shares</span>
+          </div>
+          <div class="holding-item" data-holding-symbol="MSFT">
+            <span class="holding-label">MSFT</span>
+            <strong id="holding-MSFT" data-testid="holding-MSFT">0</strong>
+            <span class="holding-unit">shares</span>
+          </div>
+        </div>
+
+        <form id="trade-form" novalidate>
+          <fieldset class="trade-side-fieldset">
+            <legend>Order Side</legend>
+            <div class="trade-side-options">
+              <label class="side-option">
+                <input
+                  type="radio"
+                  name="trade-side"
+                  value="BUY"
+                  checked
+                  data-testid="trade-side-buy"
+                />
+                <span>BUY</span>
+              </label>
+              <label class="side-option">
+                <input
+                  type="radio"
+                  name="trade-side"
+                  value="SELL"
+                  data-testid="trade-side-sell"
+                />
+                <span>SELL</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="trade-fields-grid">
+            <div class="form-field">
+              <label for="trade-symbol">Stock</label>
+              <select
+                id="trade-symbol"
+                name="symbol"
+                data-testid="trade-symbol"
+              >
+                <option value="AAPL">AAPL — Apple Inc.</option>
+                <option value="NVDA">NVDA — NVIDIA Corporation</option>
+                <option value="MSFT">MSFT — Microsoft Corporation</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="trade-quantity">Quantity (Whole Shares)</label>
+              <input
+                id="trade-quantity"
+                name="quantity"
+                type="number"
+                min="1"
+                step="1"
+                value="1"
+                data-testid="trade-quantity"
+              />
+            </div>
+          </div>
+
+          <div class="trade-preview">
+            <div class="preview-item">
+              <span>Current Price:</span>
+              <strong id="trade-current-price" data-testid="trade-current-price"
+                >$185.00</strong
+              >
+            </div>
+            <div class="preview-item">
+              <span>Estimated Total:</span>
+              <strong
+                id="trade-estimated-total"
+                data-testid="trade-estimated-total"
+                >$185.00</strong
+              >
+            </div>
+          </div>
+
+          <div class="trade-actions">
+            <button
+              id="execute-trade-btn"
+              type="submit"
+              data-testid="execute-trade-btn"
+            >
+              Execute Order
+            </button>
+          </div>
+
+          <div
+            id="trade-feedback"
+            class="trade-feedback"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            data-testid="trade-feedback"
+          ></div>
+        </form>
+      </section>
     </main>
 
     <footer>
-      <p>Version <span id="app-version">0.2.0</span></p>
+      <p>Version <span id="app-version">0.3.0</span></p>
     </footer>
-    <script src="js/app.js"></script>
+    <script type="module" src="js/app.js"></script>
   </body>
 </html>

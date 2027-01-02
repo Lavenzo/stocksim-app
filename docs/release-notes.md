@@ -1,5 +1,33 @@
 # StockSim — Release Notes
 
+## Version 0.3.0 (2 January 2027)
+
+### Summary
+
+Introduces simulated whole-share `BUY` and `SELL` paper trading with `$10,000.00` starting cash, a pure ES Module trading engine (`js/trading.mjs`), and native Node.js unit tests (`tests/trading.test.mjs`).
+
+### Highlights
+
+- Pure ES Module trading engine (`js/trading.mjs`) with integer-cent calculations, atomic order validation, and internal transaction records.
+- Paper Trading section (`#trading-section`) showing `$10,000.00` starting cash, `AAPL`/`NVDA`/`MSFT` holdings, `BUY`/`SELL` controls, live price/total preview, and accessible feedback (`#trade-feedback`).
+- Native ES Module browser integration (`<script type="module" src="js/app.js">`) with zero external dependencies.
+- 33 native Node.js unit tests (`node --test tests/trading.test.mjs`, `TC001`–`TC033`).
+
+### Verification Status
+
+- **Unit Tests (`node --test tests/trading.test.mjs`):** `TC001`–`TC033`, **33/33 PASS** (`77.3755 ms`).
+- **Local Functional & Responsive Verification:** Initial `$10,000.00` cash, `BUY`/`SELL` execution, insufficient-holdings rejection with unchanged account state, order preview sync on random refresh, deterministic Refresh 1 (`AAPL $188.70`, `NVDA $127.40`, `MSFT $420.00`), HTTP `200` for `app.js` and `trading.mjs`, targeted desktop and `393 × 852` mobile layout checks (zero horizontal overflow), no application errors observed during the local Console check, and `git diff --check` passed for tracked changes.
+
+### Known Limitations
+
+- Account state is in memory and resets on page reload.
+- No transaction history UI.
+- No portfolio analytics or profit/loss reporting.
+- No real money, brokerage integration, or live market data.
+- GitHub Pages ES Module compatibility remains pending deployment verification.
+- Independent `Q3` Playwright verification has not started.
+- Screen-reader behaviour has not been independently verified.
+
 ## Version 0.2.0 (1 January 2027)
 
 ### Summary

@@ -2,6 +2,20 @@
 
 All notable changes to StockSim will be documented in this file.
 
+## [0.3.0] - 2027-01-02
+
+### Added
+
+- Pure ES Module trading engine (`js/trading.mjs`) with `$10,000.00` (`1,000,000` cents) starting cash, `BUY`/`SELL` validation, atomic execution, and internal transaction records.
+- 33 native Node.js unit tests in `tests/trading.test.mjs` (`TC001`–`TC033`, runnable via `node --test tests/trading.test.mjs`).
+- Paper Trading UI (`#trading-section`) in `index.html` and `css/styles.css` with cash balance, holdings, order form, live preview, accessible `role="status"` feedback, and `data-testid` attributes.
+
+### Changed
+
+- Loaded `js/app.js` as a native ES Module (`type="module"`) importing `js/trading.mjs` and wiring live price lookup and order execution.
+- Updated `formatUsdCents()` in `js/app.js` to use `Intl.NumberFormat` (`en-US`, `USD`).
+- Synchronized version to `0.3.0` across `index.html`, `js/app.js`, and documentation (`README.md`, `docs/requirements.md`, `docs/release-notes.md`, `docs/change-log.md`).
+
 ## [0.2.0] - 2027-01-01
 
 ### Fixed

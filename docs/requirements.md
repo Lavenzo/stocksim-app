@@ -56,16 +56,28 @@ Basis-point steps relative to the current stock price:
 
 Expected values for independent Q2 automation:
 
-| State | AAPL | NVDA | MSFT |
-|---|---:|---:|---:|
-| Initial | `$185.00` (`$0.00`, `— 0.00%`, `flat`) | `$130.00` (`$0.00`, `— 0.00%`, `flat`) | `$420.00` (`$0.00`, `— 0.00%`, `flat`) |
-| Refresh 1 | `$188.70` (`+$3.70`, `▲ +2.00%`, `up`) | `$127.40` (`-$2.60`, `▼ -2.00%`, `down`) | `$420.00` (`$0.00`, `— 0.00%`, `flat`) |
-| Refresh 2 | `$186.81` (`-$1.89`, `▼ -1.00%`, `down`) | `$127.40` (`$0.00`, `— 0.00%`, `flat`) | `$426.30` (`+$6.30`, `▲ +1.50%`, `up`) |
-| Refresh 3 | `$186.81` (`$0.00`, `— 0.00%`, `flat`) | `$131.22` (`+$3.82`, `▲ +3.00%`, `up`) | `$417.77` (`-$8.53`, `▼ -2.00%`, `down`) |
-| Refresh 4 | `$190.55` (`+$3.74`, `▲ +2.00%`, `up`) | `$128.60` (`-$2.62`, `▼ -2.00%`, `down`) | `$417.77` (`$0.00`, `— 0.00%`, `flat`) |
-| Refresh 5 | `$188.64` (`-$1.91`, `▼ -1.00%`, `down`) | `$128.60` (`$0.00`, `— 0.00%`, `flat`) | `$424.04` (`+$6.27`, `▲ +1.50%`, `up`) |
+| State     |                                     AAPL |                                     NVDA |                                     MSFT |
+| --------- | ---------------------------------------: | ---------------------------------------: | ---------------------------------------: |
+| Initial   |   `$185.00` (`$0.00`, `— 0.00%`, `flat`) |   `$130.00` (`$0.00`, `— 0.00%`, `flat`) |   `$420.00` (`$0.00`, `— 0.00%`, `flat`) |
+| Refresh 1 |   `$188.70` (`+$3.70`, `▲ +2.00%`, `up`) | `$127.40` (`-$2.60`, `▼ -2.00%`, `down`) |   `$420.00` (`$0.00`, `— 0.00%`, `flat`) |
+| Refresh 2 | `$186.81` (`-$1.89`, `▼ -1.00%`, `down`) |   `$127.40` (`$0.00`, `— 0.00%`, `flat`) |   `$426.30` (`+$6.30`, `▲ +1.50%`, `up`) |
+| Refresh 3 |   `$186.81` (`$0.00`, `— 0.00%`, `flat`) |   `$131.22` (`+$3.82`, `▲ +3.00%`, `up`) | `$417.77` (`-$8.53`, `▼ -2.00%`, `down`) |
+| Refresh 4 |   `$190.55` (`+$3.74`, `▲ +2.00%`, `up`) | `$128.60` (`-$2.62`, `▼ -2.00%`, `down`) |   `$417.77` (`$0.00`, `— 0.00%`, `flat`) |
+| Refresh 5 | `$188.64` (`-$1.91`, `▼ -1.00%`, `down`) |   `$128.60` (`$0.00`, `— 0.00%`, `flat`) |   `$424.04` (`+$6.27`, `▲ +1.50%`, `up`) |
 
-## 4. Planned Checkpoints
+## 4. Version 0.3.0 (D3 — Simulated Stock Trading)
+
+### 4.1 Functional & Architecture Requirements
+
+- **REQ-D3-01 (Starting Account State):** Initialize in-memory account state with `$10,000.00` (`1,000,000` cents) cash, `0` shares held for `AAPL`, `NVDA`, and `MSFT`, and an empty internal `transactions` array.
+- **REQ-D3-02 (Trading UI & Preview):** Provide `#trading-section` below `#watchlist-section` displaying available cash (`#cash-balance`), per-symbol holdings (`#holding-AAPL`, `#holding-NVDA`, `#holding-MSFT`), `BUY`/`SELL` radio controls, stock selector (`#trade-symbol`), whole-share quantity input (`#trade-quantity`), live current price (`#trade-current-price`), estimated total (`#trade-estimated-total`), and **Execute Order** button (`#execute-trade-btn`).
+- **REQ-D3-03 (Business Logic & Validation):** Separate pure trading logic into `js/trading.mjs` (`createInitialAccountState`, `calculateTradeValue`, `validateOrder`, `executeTrade`) using integer-cent arithmetic. Reject invalid symbols, sides, non-positive/non-integer quantities, invalid prices, insufficient cash (`BUY`), and insufficient holdings (`SELL`) without mutating account state.
+  Reject transaction value, cash balance and holdings quantity overflow beyond JavaScript's safe integer range. Rejected transactions must preserve the existing account state and transaction records.
+- **REQ-D3-04 (Execution & Price Sync):** Execute valid orders at the selected stock's current simulated price in `watchlistState`, updating cash, holdings, and internal transaction records. Refreshing watchlist prices updates the order preview immediately.
+- **REQ-D3-05 (Accessibility, Responsiveness & Regression):** Provide a persistent live feedback region (`#trade-feedback`, `role="status"`, `aria-live="polite"`, `aria-atomic="true"`), responsive layout with zero horizontal overflow, synchronized `0.3.0` version, and full preservation of D1/D2 functionality and selectors.
+- **REQ-D3-06 (Account Lifecycle):** Account cash, holdings and internal transaction records are maintained in memory and reset to their initial state on page reload. Persistent storage is outside D3 scope.
+
+## 5. Planned Checkpoints
 
 - **0.1.0 (D1):** Landing page and GitHub Pages deployment
 - **0.2.0 (D2):** Watchlist with deterministic simulated prices
